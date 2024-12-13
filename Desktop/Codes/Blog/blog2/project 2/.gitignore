@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+project4
+.DS_Store
+project-bolt-sb1-wxrvvzbq.zip
