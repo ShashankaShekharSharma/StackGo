@@ -1,0 +1,108 @@
+---
+interface Props {
+  title: string;
+  excerpt: string;
+  date: string;
+  slug: string;
+  image?: string;
+  featured?: boolean;
+}
+
+const { title, excerpt, date, slug, image, featured = false } = Astro.props;
+---
+
+<article class={`article-card ${featured ? 'featured' : ''}`}>
+  {image && (
+    <div class="article-image">
+      <img src={image} alt={title} />
+    </div>
+  )}
+  <div class="article-content">
+    <h2 class="article-title">
+      <a href={`/articles/${slug}`}>{title}</a>
+    </h2>
+    <div class="article-meta">
+      <time datetime={date}>{new Date(date).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      })}</time>
+    </div>
+    <p class="article-excerpt">{excerpt}</p>
+    <div class="read-more">
+      <a href={`/articles/${slug}`}>Read Full Story →</a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .article-card {
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  .featured .article-image {
+    flex: 0 0 50%;
+  }
+
+  .article-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+  }
+
+  .article-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .featured .article-title {
+    font-size: 2.5rem;
+  }
+
+  .article-title a {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .article-title a:hover {
+    color: #666;
+  }
+
+  .article-meta {
+    font-style: italic;
+    margin-bottom: 1rem;
+    color: #666;
+  }
+
+  .article-excerpt {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .read-more {
+    margin-top: 1rem;
+  }
+
+  .read-more a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-style: italic;
+  }
+
+  .read-more a:hover {
+    text-decoration: underline;
+  }
+</style>

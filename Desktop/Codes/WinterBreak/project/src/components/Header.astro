@@ -1,0 +1,48 @@
+---
+---
+<header class="masthead">
+  <div class="newspaper-date">
+    {new Date().toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    })}
+  </div>
+  <h1 class="newspaper-title">The Daily Newsletter</h1>
+  <div class="newspaper-motto">
+    "Your Source for Tech & Innovation News"
+  </div>
+</header>
+
+<style>
+  .masthead {
+    text-align: center;
+    border-bottom: 4px double var(--border-color);
+    margin-bottom: 2rem;
+    padding: 1rem 0 2rem;
+  }
+
+  .newspaper-title {
+    font-size: 4.5rem;
+    font-weight: 900;
+    margin: 0.5rem 0;
+    letter-spacing: -0.02em;
+    font-family: "Playfair Display", serif;
+    text-transform: uppercase;
+  }
+
+  .newspaper-date {
+    font-style: italic;
+    border-bottom: 1px solid var(--border-color);
+    display: inline-block;
+    padding: 0.5rem 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .newspaper-motto {
+    font-style: italic;
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+  }
+</style>

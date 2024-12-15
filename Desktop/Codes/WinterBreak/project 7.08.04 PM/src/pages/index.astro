@@ -1,0 +1,49 @@
+---
+import NewspaperLayout from '../layouts/NewspaperLayout.astro';
+import Header from '../components/Header.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+
+const articles = await Astro.glob('../content/articles/*.md');
+const [featuredArticle, ...otherArticles] = articles;
+---
+
+<NewspaperLayout title="The Daily Newsletter">
+  <main class="newspaper">
+    <Header />
+    
+    <section class="articles">
+      <ArticleCard
+        featured={true}
+        title={featuredArticle.frontmatter.title}
+        excerpt={featuredArticle.frontmatter.excerpt}
+        date={featuredArticle.frontmatter.date}
+        slug={featuredArticle.frontmatter.slug}
+        image={featuredArticle.frontmatter.image}
+      />
+      
+      {otherArticles.map((article) => (
+        <ArticleCard
+          title={article.frontmatter.title}
+          excerpt={article.frontmatter.excerpt}
+          date={article.frontmatter.date}
+          slug={article.frontmatter.slug}
+          image={article.frontmatter.image}
+        />
+      ))}
+    </section>
+  </main>
+</NewspaperLayout>
+
+<style>
+  .newspaper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+</style>

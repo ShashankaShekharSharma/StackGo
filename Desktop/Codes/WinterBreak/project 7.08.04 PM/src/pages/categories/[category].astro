@@ -1,0 +1,78 @@
+---
+import NewspaperLayout from '../../layouts/NewspaperLayout.astro';
+import Header from '../../components/Header.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { categories } from '../../utils/categories';
+
+export async function getStaticPaths() {
+  const allArticles = await Astro.glob('../../content/articles/*.md');
+  
+  return categories.map(category => {
+    const categoryArticles = allArticles.filter(article => 
+      article.frontmatter.categories?.includes(category.slug)
+    );
+    
+    return {
+      params: { category: category.slug },
+      props: { category, articles: categoryArticles }
+    };
+  });
+}
+
+const { category, articles } = Astro.props;
+const categoryInfo = categories.find(c => c.slug === category);
+---
+
+<NewspaperLayout title={`${categoryInfo.name} - The Daily Newsletter`}>
+  <main class="newspaper">
+    <Header />
+    
+    <div class="category-header">
+      <h1>{categoryInfo.name}</h1>
+      <p>{categoryInfo.description}</p>
+    </div>
+    
+    <section class="articles">
+      {articles.map((article) => (
+        <ArticleCard
+          title={article.frontmatter.title}
+          excerpt={article.frontmatter.excerpt}
+          date={article.frontmatter.date}
+          slug={article.frontmatter.slug}
+          image={article.frontmatter.image}
+        />
+      ))}
+    </section>
+  </main>
+</NewspaperLayout>
+
+<style>
+  .newspaper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .category-header {
+    text-align: center;
+    margin: 2rem 0 4rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .category-header h1 {
+    font-size: 3rem;
+    margin: 0 0 1rem;
+  }
+
+  .category-header p {
+    font-style: italic;
+    color: #666;
+  }
+
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+</style>
