@@ -3,3 +3,4 @@ pandas>=2.1
 numpy
 scikit-learn
 flask
+gunicorn
